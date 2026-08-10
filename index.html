@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <h1>Bite<span class="highlight">Finder</span></h1>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search for meals (e.g., pasta, chicken)...">
+            <button id="search-btn">Search</button>
+            <button id="random-btn">Surprise Me!</button>
+        </div>
+        <div class="categories" id="categories-container">
+            <button class="cat-btn active" data-cat="all">All</button>
+            <button class="cat-btn" data-cat="Breakfast">Breakfast</button>
+            <button class="cat-btn" data-cat="Chicken">Chicken</button>
+            <button class="cat-btn" data-cat="Dessert">Dessert</button>
+            <button class="cat-btn" data-cat="Seafood">Seafood</button>
+            <button class="cat-btn" data-cat="Vegetarian">Vegetarian</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div id="loading" class="grid-container hidden">
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+        </div>
+        
+        <div id="error-message" class="hidden">
+            <h2>No recipes found. Try a different search!</h2>
+        </div>
+
+        <div id="results-grid" class="grid-container">
+            <!-- Recipe cards injected here -->
+        </div>
+    </main>
+
+    <div id="recipe-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <button id="close-modal">&times;</button>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content injected here -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>
